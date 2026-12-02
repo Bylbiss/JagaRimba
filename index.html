@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoHotspot Guard — Sistem Pemantauan Titik Panas Real-Time</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Leaflet.js via CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <script>
+    /* Tailwind custom config — must run before DOMContentLoaded */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            army: {
+              50:  '#f3f5ee',
+              100: '#e3e9d3',
+              200: '#c7d4a8',
+              300: '#a3b876',
+              400: '#7d9b4c',
+              500: '#5c7a30',
+              600: '#4a6226',
+              700: '#3a4e1e',
+              800: '#2e3d18',
+              900: '#1e2910',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="bg-gray-100 font-sans antialiased">
+
+  <!-- ===== HEADER / NAVBAR ===== -->
+  <header class="app-header sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <!-- Fire SVG Icon -->
+        <svg class="w-8 h-8 text-orange-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2C9.5 5 8 7.5 8 10a4 4 0 0 0 8 0c0-1-.3-2-.8-2.8C14.5 8.8 14 10 12 10c0-2 .5-4.5 0-8zm-1 12a3 3 0 0 0 3 3 3 3 0 0 0 3-3c0-1.5-.8-2.7-2-3.4.2.7.3 1.4.3 2.1A1.3 1.3 0 0 1 14 22a1.3 1.3 0 0 1-1.3-1.3c0-.4.1-.8.3-1.1A3 3 0 0 0 11 22v-8z"/>
+        </svg>
+        <div>
+          <h1 class="text-lg font-bold text-white leading-tight tracking-wide">GeoHotspot Guard</h1>
+          <p class="text-xs text-army-200 leading-none">Sistem Pemantauan Titik Panas Real-Time</p>
+        </div>
+      </div>
+
+      <!-- Status Indicator -->
+      <div class="flex items-center gap-4">
+        <div id="gps-status" class="flex items-center gap-2 bg-army-800 rounded-full px-3 py-1.5 text-xs text-army-200">
+          <!-- Pulse dot -->
+          <span class="relative flex h-2.5 w-2.5">
+            <span id="gps-pulse" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gray-400 opacity-75"></span>
+            <span id="gps-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gray-400"></span>
+          </span>
+          <span id="gps-label">Mendeteksi GPS...</span>
+        </div>
+
+        <!-- Alert Bell -->
+        <button id="btn-alert-bell" class="relative p-2 rounded-full hover:bg-army-700 transition-colors" title="Peringatan Aktif" aria-label="Lihat peringatan aktif">
+          <svg class="w-5 h-5 text-army-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+          </svg>
+          <span id="alert-badge" class="hidden absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== ALERT BANNER ===== -->
+  <div id="alert-banner" class="hidden" role="alert" aria-live="assertive">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-sm font-semibold">
+        <!-- Warning SVG -->
+        <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2L1 21h22L12 2zm0 3.5L20.5 19h-17L12 5.5zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/>
+        </svg>
+        <span id="alert-message">Peringatan: Hotspot terdeteksi dalam radius bahaya!</span>
+      </div>
+      <button id="btn-close-alert" class="shrink-0 text-sm underline opacity-80 hover:opacity-100" aria-label="Tutup peringatan">Tutup</button>
+    </div>
+  </div>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <main class="max-w-7xl mx-auto px-4 py-5 grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+    <!-- ===== LEFT PANEL ===== -->
+    <aside class="lg:col-span-1 flex flex-col gap-5">
+
+      <!-- GPS Coordinates Card -->
+      <section class="card" aria-labelledby="gps-card-title">
+        <div class="card-header">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <h2 id="gps-card-title" class="font-semibold text-sm">Koordinat GPS Saya</h2>
+        </div>
+        <div class="p-4 space-y-2">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="stat-chip">
+              <span class="stat-label">Lintang</span>
+              <span id="coord-lat" class="stat-value">—</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Bujur</span>
+              <span id="coord-lng" class="stat-value">—</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="stat-chip">
+              <span class="stat-label">Akurasi</span>
+              <span id="coord-acc" class="stat-value">—</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Stempel Waktu</span>
+              <span id="coord-time" class="stat-value" style="font-size:0.62rem;word-break:break-word">—</span>
+            </div>
+          </div>
+          <button id="btn-locate-me" class="btn-primary w-full mt-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z"/>
+            </svg>
+            Perbarui Lokasi
+          </button>
+        </div>
+      </section>
+
+      <!-- Geofence Status Card -->
+      <section class="card" aria-labelledby="geofence-card-title">
+        <div class="card-header">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <h2 id="geofence-card-title" class="font-semibold text-sm">Status Geofence</h2>
+        </div>
+        <div class="p-4 space-y-3">
+          <div id="geofence-status-box" class="geofence-safe rounded-lg p-3 text-center transition-all">
+            <p id="geofence-icon-text" class="text-2xl font-bold">✅</p>
+            <p id="geofence-status-text" class="text-sm font-semibold mt-1">Aman — Tidak Ada Ancaman</p>
+            <p id="geofence-nearest-text" class="text-xs mt-0.5 opacity-75">Hotspot terdekat: —</p>
+          </div>
+          <!-- Radius Slider -->
+          <div>
+            <label for="geofence-radius" class="text-xs text-gray-500 flex justify-between mb-1">
+              <span>Radius Bahaya</span>
+              <span id="radius-value-label" class="font-semibold text-army-700">2 km</span>
+            </label>
+            <input type="range" id="geofence-radius" min="1" max="10" value="2" step="0.5"
+              class="w-full accent-army-600 cursor-pointer" aria-label="Atur radius geofence dalam kilometer" />
+            <div class="flex justify-between text-xs text-gray-400 mt-0.5">
+              <span>1 km</span><span>10 km</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nearest Facility Card -->
+      <section class="card" aria-labelledby="facility-card-title">
+        <div class="card-header justify-between">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+            </svg>
+            <h2 id="facility-card-title" class="font-semibold text-sm">Fasilitas Terdekat</h2>
+          </div>
+          <!-- Tombol hapus rute aktif -->
+          <button id="btn-clear-route" class="hidden text-xs font-semibold text-red-500 hover:text-red-700 transition-colors"
+                  title="Hapus rute dari peta" aria-label="Hapus rute dari peta">
+            ✕ Hapus Rute
+          </button>
+        </div>
+        <div class="p-4 space-y-2">
+          <!-- Filter Tabs -->
+          <div class="flex gap-1 mb-3 bg-gray-100 rounded-lg p-1" role="tablist" aria-label="Filter fasilitas">
+            <button class="facility-tab active" data-facility="all" role="tab" aria-selected="true">Semua</button>
+            <button class="facility-tab" data-facility="water" role="tab" aria-selected="false">Air</button>
+            <button class="facility-tab" data-facility="post" role="tab" aria-selected="false">Posko</button>
+          </div>
+          <ul id="facility-list" class="space-y-2 max-h-52 overflow-y-auto pr-1" aria-label="Daftar fasilitas terdekat">
+            <li class="text-xs text-gray-400 text-center py-4">Aktifkan GPS untuk melihat fasilitas terdekat</li>
+          </ul>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ===== CENTER: MAP + REPORT FORM ===== -->
+    <section class="lg:col-span-2 flex flex-col gap-5">
+
+      <!-- Map Card -->
+      <div class="card flex-1 min-h-0" aria-labelledby="map-card-title">
+        <div class="card-header justify-between">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+            </svg>
+            <h2 id="map-card-title" class="font-semibold text-sm">Peta Interaktif Real-Time</h2>
+          </div>
+          <!-- Map layer control -->
+          <div class="flex items-center gap-1">
+            <button id="btn-layer-street" class="map-layer-btn active" title="Tampilan Jalan">Jalan</button>
+            <button id="btn-layer-satellite" class="map-layer-btn" title="Tampilan Satelit">Satelit</button>
+          </div>
+        </div>
+        <!-- Leaflet Map Container -->
+        <div id="map" class="rounded-b-xl" style="height: 480px;" aria-label="Peta pemantauan hotspot interaktif Karhutla Indonesia 2025" role="application"></div>
+      </div>
+
+      <!-- Tabs: Report Form / Hotspot List -->
+      <div class="card">
+        <!-- Tab Navigation -->
+        <div class="flex border-b border-gray-200" role="tablist" aria-label="Panel laporan dan daftar hotspot">
+          <button id="tab-btn-report" class="panel-tab active" data-panel="report" role="tab" aria-selected="true" aria-controls="panel-report">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 4v16m8-8H4"/>
+            </svg>
+            Laporkan Titik Api
+          </button>
+          <button id="tab-btn-list" class="panel-tab" data-panel="list" role="tab" aria-selected="false" aria-controls="panel-list">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+            </svg>
+            Daftar Laporan
+          </button>
+          <button id="tab-btn-stats" class="panel-tab" data-panel="stats" role="tab" aria-selected="false" aria-controls="panel-stats">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+            Statistik
+          </button>
+        </div>
+
+        <!-- PANEL: Report Form -->
+        <div id="panel-report" class="panel-content p-4" role="tabpanel" aria-labelledby="tab-btn-report">
+          <form id="report-form" novalidate aria-label="Form pelaporan titik api">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+              <!-- Report Title -->
+              <div class="sm:col-span-2">
+                <label for="input-title" class="form-label">Judul Laporan <span class="text-red-500">*</span></label>
+                <input type="text" id="input-title" class="form-input" placeholder="cth. Kebakaran lahan gambut RT 05"
+                  maxlength="80" required aria-required="true" />
+              </div>
+
+              <!-- Type -->
+              <div>
+                <label for="input-type" class="form-label">Jenis Titik <span class="text-red-500">*</span></label>
+                <select id="input-type" class="form-input" required aria-required="true">
+                  <option value="">— Pilih Jenis —</option>
+                  <option value="hotspot">🔥 Titik Api Aktif</option>
+                  <option value="water">💧 Sumber Air</option>
+                  <option value="post">🏠 Posko Pemadam</option>
+                </select>
+              </div>
+
+              <!-- Severity -->
+              <div>
+                <label for="input-severity" class="form-label">Tingkat Keparahan</label>
+                <select id="input-severity" class="form-input">
+                  <option value="low">🟡 Rendah</option>
+                  <option value="medium" selected>🟠 Sedang</option>
+                  <option value="high">🔴 Tinggi</option>
+                  <option value="critical">⚠️ Kritis</option>
+                </select>
+              </div>
+
+              <!-- Lat -->
+              <div>
+                <label for="input-lat" class="form-label">Lintang (Lat) <span class="text-red-500">*</span></label>
+                <input type="number" id="input-lat" class="form-input" placeholder="cth. -7.2575" step="any"
+                  required aria-required="true" />
+              </div>
+
+              <!-- Lng -->
+              <div>
+                <label for="input-lng" class="form-label">Bujur (Lng) <span class="text-red-500">*</span></label>
+                <input type="number" id="input-lng" class="form-input" placeholder="cth. 112.7521" step="any"
+                  required aria-required="true" />
+              </div>
+
+              <!-- Description -->
+              <div class="sm:col-span-2">
+                <label for="input-desc" class="form-label">Deskripsi</label>
+                <textarea id="input-desc" class="form-input resize-none" rows="2"
+                  placeholder="Kondisi lokasi, estimasi luas, info tambahan..." maxlength="200"></textarea>
+              </div>
+
+              <!-- GPS Capture + Hidden edit ID -->
+              <input type="hidden" id="edit-report-id" value="" />
+              <div class="sm:col-span-2 flex flex-wrap gap-2">
+                <button type="button" id="btn-capture-gps" class="btn-secondary flex-1 sm:flex-none">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  </svg>
+                  Tangkap GPS
+                </button>
+                <button type="submit" id="btn-submit-report" class="btn-primary flex-1">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M5 13l4 4L19 7"/>
+                  </svg>
+                  <span id="btn-submit-label">Kirim Laporan</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Timestamp preview -->
+            <p class="text-xs text-gray-400 mt-2">
+              <span class="font-medium text-gray-500">Stempel Waktu:</span>
+              <span id="form-timestamp">—</span>
+            </p>
+          </form>
+        </div>
+
+        <!-- PANEL: Report List -->
+        <div id="panel-list" class="panel-content hidden" role="tabpanel" aria-labelledby="tab-btn-list">
+          <div class="p-4">
+            <!-- Dynamic filter chips -->
+            <div class="flex flex-wrap gap-2 mb-3" role="group" aria-label="Filter laporan">
+              <button class="filter-chip active" data-filter="all">Semua</button>
+              <button class="filter-chip" data-filter="hotspot">🔥 Titik Api</button>
+              <button class="filter-chip" data-filter="water">💧 Sumber Air</button>
+              <button class="filter-chip" data-filter="post">🏠 Posko</button>
+              <button class="filter-chip" data-filter="resolved">✅ Selesai</button>
+            </div>
+            <!-- Report List -->
+            <ul id="report-list" class="space-y-2 max-h-64 overflow-y-auto pr-1" aria-label="Daftar laporan titik api"></ul>
+          </div>
+        </div>
+
+        <!-- PANEL: Stats -->
+        <div id="panel-stats" class="panel-content hidden" role="tabpanel" aria-labelledby="tab-btn-stats">
+          <div class="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="stat-card bg-red-50 border-red-200">
+              <span class="stat-card-icon text-red-500">🔥</span>
+              <span id="stat-hotspot" class="stat-card-value text-red-600">0</span>
+              <span class="stat-card-label">Titik Api</span>
+            </div>
+            <div class="stat-card bg-blue-50 border-blue-200">
+              <span class="stat-card-icon text-blue-500">💧</span>
+              <span id="stat-water" class="stat-card-value text-blue-600">0</span>
+              <span class="stat-card-label">Sumber Air</span>
+            </div>
+            <div class="stat-card bg-amber-50 border-amber-200">
+              <span class="stat-card-icon text-amber-500">🏠</span>
+              <span id="stat-post" class="stat-card-value text-amber-600">0</span>
+              <span class="stat-card-label">Posko</span>
+            </div>
+            <div class="stat-card bg-green-50 border-green-200">
+              <span class="stat-card-icon text-green-500">✅</span>
+              <span id="stat-resolved" class="stat-card-value text-green-600">0</span>
+              <span class="stat-card-label">Selesai</span>
+            </div>
+          </div>
+
+          <!-- Severity breakdown -->
+          <div class="px-4 pb-4">
+            <h3 class="text-xs font-semibold text-gray-500 mb-2 uppercase tracking-wide">Sebaran Keparahan</h3>
+            <div id="severity-bars" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+      <!-- End tab card -->
+
+    </section>
+    <!-- End center section -->
+
+  </main>
+
+  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ===== DELETE CONFIRM MODAL ===== -->
+  <div id="modal-delete" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
+          <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+          </svg>
+        </div>
+        <div>
+          <h3 id="modal-title" class="font-semibold text-gray-800">Hapus Laporan</h3>
+          <p class="text-sm text-gray-500">Tindakan ini tidak dapat dibatalkan.</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray-600 mb-4">Apakah Anda yakin ingin menghapus laporan <strong id="modal-report-name" class="text-gray-800"></strong>?</p>
+      <div class="flex gap-2 justify-end">
+        <button id="modal-cancel" class="btn-secondary">Batal</button>
+        <button id="modal-confirm-delete" class="btn-danger">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="mt-8 py-4 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-gray-400">
+      GeoHotspot Guard &copy; 2026 — Sistem Pemantauan Karhutla Indonesia Real-Time |
+      Data merujuk pada sebaran hotspot SIPONGI/LAPAN 2025
+    </div>
+  </footer>
+
+  <!-- Main Script (loaded last so DOM is ready) -->
+  <script src="script.js"></script>
+</body>
+</html>
