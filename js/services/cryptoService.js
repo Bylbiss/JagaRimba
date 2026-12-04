@@ -1,38 +1,6 @@
-/**
- * =============================================================================
- * GeoHotspot Guard — cryptoModule.js (Fase 2)
- * Modul Kriptografi Web Crypto API:
- * 1. Role-Based Access Control (PBKDF2 + RSA-OAEP Private Key Vault)
- * 2. Enkripsi Teks/Catatan (AES-256-GCM + RSA-OAEP Envelope)
- * 3. Hybrid Envelope Encryption Multimedia Foto/Audio/Video (AES-256-GCM + RSA-OAEP)
- * 4. Verifikasi Integritas File & Teks (SHA-256 Digest)
- * =============================================================================
- */
-
 'use strict';
 
 const GHG_Crypto = (() => {
-  const VAULT_META_KEY   = 'ghg_bpbd_crypto_vault_v2';
-  const SESSION_AUTH_KEY = 'ghg_officer_session_v2';
-
-  // Akun petugas resmi untuk purwarupa (password diverifikasi lewat derivasi PBKDF2)
-  const OFFICER_ACCOUNTS = [
-    {
-      username: 'admin_bpbd',
-      password: 'bpbd2026',
-      fullName: 'Komandan Posko BPBD',
-      unit: 'Pusdalops BPBD Karhutla',
-      role: 'admin',
-    },
-    {
-      username: 'petugas_agni',
-      password: 'agni2026',
-      fullName: 'Regu Manggala Agni',
-      unit: 'Daops Manggala Agni KLHK',
-      role: 'officer',
-    },
-  ];
-
   // Kunci privat hanya hidup di memori selama sesi login petugas aktif
   let _bpbdPublicKey      = null;
   let _bpbdPublicJwk      = null;
@@ -43,9 +11,9 @@ const GHG_Crypto = (() => {
      Utilitas Konversi Biner <-> Base64 / Hex (Aman untuk ArrayBuffer Besar)
      --------------------------------------------------------------------------- */
   function arrayBufferToBase64(buffer) {
-    const bytes = new Uint8Array(buffer);
+    const bytes     = new Uint8Array(buffer);
     const chunkSize = 0x8000;
-    let binary = '';
+    let binary      = '';
     for (let i = 0; i < bytes.length; i += chunkSize) {
       const slice = bytes.subarray(i, i + chunkSize);
       binary += String.fromCharCode.apply(null, slice);
@@ -55,8 +23,8 @@ const GHG_Crypto = (() => {
 
   function base64ToArrayBuffer(base64) {
     const binary = atob(base64);
-    const len = binary.length;
-    const bytes = new Uint8Array(len);
+    const len    = binary.length;
+    const bytes  = new Uint8Array(len);
     for (let i = 0; i < len; i++) {
       bytes[i] = binary.charCodeAt(i);
     }
@@ -86,7 +54,7 @@ const GHG_Crypto = (() => {
      Derivasi Kunci PBKDF2 untuk Mengunci / Membuka Private Key RSA-OAEP Petugas
      --------------------------------------------------------------------------- */
   async function deriveOfficerWrappingKey(password, saltBuffer) {
-    const enc = new TextEncoder();
+    const enc         = new TextEncoder();
     const keyMaterial = await window.crypto.subtle.importKey(
       'raw',
       enc.encode(password),
@@ -99,7 +67,7 @@ const GHG_Crypto = (() => {
       {
         name: 'PBKDF2',
         salt: saltBuffer,
-        iterations: 100000,
+        iterations: PBKDF2_ITERATIONS,
         hash: 'SHA-256',
       },
       keyMaterial,
@@ -117,7 +85,7 @@ const GHG_Crypto = (() => {
 
     let vault = null;
     try {
-      const raw = localStorage.getItem(VAULT_META_KEY);
+      const raw = localStorage.getItem(CRYPTO_VAULT_META_KEY);
       if (raw) vault = JSON.parse(raw);
     } catch (e) {
       console.warn('[GHG Crypto] Reset brankas kunci:', e);
@@ -128,7 +96,7 @@ const GHG_Crypto = (() => {
       const rsaPair = await window.crypto.subtle.generateKey(
         {
           name: 'RSA-OAEP',
-          modulusLength: 2048,
+          modulusLength: RSA_MODULUS_LENGTH,
           publicExponent: new Uint8Array([1, 0, 1]),
           hash: 'SHA-256',
         },
@@ -136,15 +104,15 @@ const GHG_Crypto = (() => {
         ['encrypt', 'decrypt', 'wrapKey', 'unwrapKey']
       );
 
-      const publicJwk = await window.crypto.subtle.exportKey('jwk', rsaPair.publicKey);
-      const publicSpki = await window.crypto.subtle.exportKey('spki', rsaPair.publicKey);
+      const publicJwk         = await window.crypto.subtle.exportKey('jwk', rsaPair.publicKey);
+      const publicSpki        = await window.crypto.subtle.exportKey('spki', rsaPair.publicKey);
       const publicFingerprint = await computeSHA256(publicSpki);
 
       // Bungkus Private Key BPBD secara terpisah untuk setiap akun petugas resmi via PBKDF2
       const keystores = {};
       for (const acc of OFFICER_ACCOUNTS) {
-        const salt = window.crypto.getRandomValues(new Uint8Array(16));
-        const wrapIv = window.crypto.getRandomValues(new Uint8Array(12));
+        const salt      = window.crypto.getRandomValues(new Uint8Array(16));
+        const wrapIv    = window.crypto.getRandomValues(new Uint8Array(12));
         const pbkdf2Key = await deriveOfficerWrappingKey(acc.password, salt.buffer);
 
         const wrappedPriv = await window.crypto.subtle.wrapKey(
@@ -172,7 +140,7 @@ const GHG_Crypto = (() => {
         keystores,
       };
 
-      localStorage.setItem(VAULT_META_KEY, JSON.stringify(vault));
+      localStorage.setItem(CRYPTO_VAULT_META_KEY, JSON.stringify(vault));
     }
 
     _bpbdPublicJwk = vault.publicJwk;
@@ -190,14 +158,14 @@ const GHG_Crypto = (() => {
 
   async function restoreSessionIfExists() {
     try {
-      const savedSession = sessionStorage.getItem(SESSION_AUTH_KEY);
+      const savedSession = sessionStorage.getItem(CRYPTO_SESSION_AUTH_KEY);
       if (!savedSession) return;
       const parsed = JSON.parse(savedSession);
       if (parsed && parsed.username && parsed.sessionPass) {
         await loginOfficer(parsed.username, parsed.sessionPass, true);
       }
     } catch {
-      sessionStorage.removeItem(SESSION_AUTH_KEY);
+      sessionStorage.removeItem(CRYPTO_SESSION_AUTH_KEY);
     }
   }
 
@@ -206,10 +174,10 @@ const GHG_Crypto = (() => {
      --------------------------------------------------------------------------- */
   async function loginOfficer(username, password, silent = false) {
     ensureSecureCrypto();
-    const rawVault = localStorage.getItem(VAULT_META_KEY);
+    const rawVault = localStorage.getItem(CRYPTO_VAULT_META_KEY);
     if (!rawVault) await initVault();
 
-    const vault = JSON.parse(localStorage.getItem(VAULT_META_KEY));
+    const vault = JSON.parse(localStorage.getItem(CRYPTO_VAULT_META_KEY));
     const entry = vault.keystores[username.trim()];
 
     if (!entry) {
@@ -217,8 +185,8 @@ const GHG_Crypto = (() => {
     }
 
     try {
-      const saltBuf = base64ToArrayBuffer(entry.salt);
-      const ivBuf = base64ToArrayBuffer(entry.wrapIv);
+      const saltBuf        = base64ToArrayBuffer(entry.salt);
+      const ivBuf          = base64ToArrayBuffer(entry.wrapIv);
       const wrappedPrivBuf = base64ToArrayBuffer(entry.wrappedPrivateKey);
 
       const pbkdf2Key = await deriveOfficerWrappingKey(password, saltBuf);
@@ -235,7 +203,7 @@ const GHG_Crypto = (() => {
       );
 
       _unlockedPrivateKey = privateKey;
-      _currentOfficer = {
+      _currentOfficer     = {
         username: username.trim(),
         fullName: entry.fullName,
         unit: entry.unit,
@@ -245,7 +213,7 @@ const GHG_Crypto = (() => {
 
       if (!silent) {
         sessionStorage.setItem(
-          SESSION_AUTH_KEY,
+          CRYPTO_SESSION_AUTH_KEY,
           JSON.stringify({ username: username.trim(), sessionPass: password })
         );
       }
@@ -258,8 +226,8 @@ const GHG_Crypto = (() => {
 
   function logoutOfficer() {
     _unlockedPrivateKey = null;
-    _currentOfficer = null;
-    sessionStorage.removeItem(SESSION_AUTH_KEY);
+    _currentOfficer     = null;
+    sessionStorage.removeItem(CRYPTO_SESSION_AUTH_KEY);
   }
 
   function isOfficerLoggedIn() {
@@ -271,7 +239,7 @@ const GHG_Crypto = (() => {
   }
 
   function getPublicKeyInfo() {
-    const rawVault = localStorage.getItem(VAULT_META_KEY);
+    const rawVault = localStorage.getItem(CRYPTO_VAULT_META_KEY);
     if (!rawVault) return null;
     const vault = JSON.parse(rawVault);
     return {
@@ -293,8 +261,8 @@ const GHG_Crypto = (() => {
     const text = String(plainText ?? '').trim();
     if (!text) return null;
 
-    const enc = new TextEncoder();
-    const plainBytes = enc.encode(text);
+    const enc            = new TextEncoder();
+    const plainBytes     = enc.encode(text);
     const sha256Original = await computeSHA256(plainBytes.buffer);
 
     // 1. Generate kunci sesi AES-256-GCM acak & IV 96-bit
@@ -339,8 +307,8 @@ const GHG_Crypto = (() => {
       throw new Error('Akses ditolak: Login petugas diperlukan untuk mendekripsi catatan.');
     }
 
-    const ivBuf = new Uint8Array(base64ToArrayBuffer(envelope.iv));
-    const cipherBuf = base64ToArrayBuffer(envelope.ciphertext);
+    const ivBuf         = new Uint8Array(base64ToArrayBuffer(envelope.iv));
+    const cipherBuf     = base64ToArrayBuffer(envelope.ciphertext);
     const wrappedKeyBuf = base64ToArrayBuffer(envelope.wrappedKey);
 
     // 1. Buka kunci sesi AES-256 menggunakan Private Key RSA-OAEP
@@ -381,7 +349,7 @@ const GHG_Crypto = (() => {
     if (!_bpbdPublicKey) await initVault();
 
     // 1. Konversi berkas media menjadi ArrayBuffer & hitung SHA-256 asli
-    const rawBuffer = await file.arrayBuffer();
+    const rawBuffer      = await file.arrayBuffer();
     const sha256Original = await computeSHA256(rawBuffer);
 
     // 2. Generate kunci sesi AES-256-GCM acak & IV 12-byte
@@ -440,7 +408,7 @@ const GHG_Crypto = (() => {
       throw new Error('Berkas terenkripsi (.enc) tidak ditemukan di IndexedDB.');
     }
 
-    const ivBuf = new Uint8Array(base64ToArrayBuffer(vaultRecord.iv));
+    const ivBuf         = new Uint8Array(base64ToArrayBuffer(vaultRecord.iv));
     const wrappedKeyBuf = base64ToArrayBuffer(vaultRecord.wrappedKey);
 
     // 1. Unwrap kunci sesi AES-256 menggunakan Private Key RSA-OAEP petugas
@@ -465,7 +433,7 @@ const GHG_Crypto = (() => {
     const sha256Verified = await computeSHA256(decryptedBuffer);
     const integrityValid = sha256Verified === vaultRecord.sha256Original;
 
-    const blob = new Blob([decryptedBuffer], { type: vaultRecord.mimeType });
+    const blob      = new Blob([decryptedBuffer], { type: vaultRecord.mimeType });
     const objectUrl = URL.createObjectURL(blob);
 
     return {
@@ -496,7 +464,9 @@ const GHG_Crypto = (() => {
       sha256Encrypted: vaultRecord.sha256Encrypted,
       createdAt: vaultRecord.createdAt,
     };
-    const headerBytes = new TextEncoder().encode(JSON.stringify(headerObj) + '\n---BINARY_CIPHERTEXT---\n');
+    const headerBytes = new TextEncoder().encode(
+      JSON.stringify(headerObj) + '\n---BINARY_CIPHERTEXT---\n'
+    );
     return new Blob([headerBytes, vaultRecord.encryptedBuffer], {
       type: 'application/octet-stream',
     });

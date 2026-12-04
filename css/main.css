@@ -1,21 +1,16 @@
-/* ==========================================================================
-   GeoHotspot Guard — Custom Stylesheet (Fase 1 & Fase 2)
-   Design system: Army-green primary UI, white cards, 5-category alert accents,
-   Role-Based Badges, & Cryptographic Evidence Vault UI.
-   ========================================================================== */
-
 :root {
-  --color-army-600: #4a6226;
-  --color-army-700: #3a4e1e;
-  --color-army-800: #2e3d18;
-  --color-army-900: #1e2910;
-  --color-army-200: #c7d4a8;
-  --color-orange:   #f97316;
-  --color-red:      #ef4444;
-  --color-white:    #ffffff;
-  --shadow-card:    0 2px 8px 0 rgba(30, 41, 16, 0.10), 0 0 0 1px rgba(0,0,0,0.04);
-  --shadow-hover:   0 6px 20px 0 rgba(30, 41, 16, 0.15);
-  --radius-card:    0.75rem;
+  --color-army-100:  #eef2e3;
+  --color-army-200:  #c7d4a8;
+  --color-army-600:  #4a6226;
+  --color-army-700:  #3a4e1e;
+  --color-army-800:  #2e3d18;
+  --color-army-900:  #1e2910;
+  --color-orange:    #f97316;
+  --color-red:       #ef4444;
+  --color-white:     #ffffff;
+  --shadow-card:     0 2px 8px 0 rgba(30, 41, 16, 0.10), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  --shadow-hover:    0 6px 20px 0 rgba(30, 41, 16, 0.15);
+  --radius-card:     0.75rem;
   --transition-base: 180ms ease;
 }
 
@@ -33,20 +28,6 @@ body {
   min-height: 100vh;
 }
 
-/* Leaflet z-index reset so app modals and dropdowns appear on top */
-.leaflet-pane,
-.leaflet-top,
-.leaflet-bottom {
-  z-index: 10 !important;
-}
-
-.leaflet-control-zoom {
-  z-index: 11 !important;
-}
-
-/* --------------------------------------------------------------------------
-   HEADER, ROLE BADGE & ALERT BANNER
-   -------------------------------------------------------------------------- */
 .app-header {
   background: linear-gradient(135deg, var(--color-army-800) 0%, var(--color-army-700) 60%, var(--color-army-600) 100%);
   border-bottom: 2px solid var(--color-army-900);
@@ -94,9 +75,6 @@ body {
   to   { transform: translateY(0);     opacity: 1; }
 }
 
-/* --------------------------------------------------------------------------
-   CARD COMPONENT & STAT CHIPS
-   -------------------------------------------------------------------------- */
 .card {
   background: var(--color-white);
   border-radius: var(--radius-card);
@@ -147,9 +125,34 @@ body {
   word-break: break-all;
 }
 
-/* --------------------------------------------------------------------------
-   GEOFENCE STATUS BOX
-   -------------------------------------------------------------------------- */
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.875rem 0.5rem;
+  border-radius: 0.625rem;
+  border: 1px solid;
+  text-align: center;
+}
+
+.stat-card-icon  { font-size: 1.35rem; line-height: 1; }
+.stat-card-value { font-size: 1.45rem; font-weight: 800; line-height: 1; }
+.stat-card-label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #4b5563;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tactical-metric-box {
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid;
+}
+
 .geofence-safe {
   background: #f0fdf4;
   border: 2px solid #86efac;
@@ -169,14 +172,24 @@ body {
   animation: pulse-border 1.5s ease-in-out infinite;
 }
 
-@keyframes pulse-border {
-  0%, 100% { border-color: #fca5a5; }
-  50%       { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.2); }
+.downwind-safe {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
 }
 
-/* --------------------------------------------------------------------------
-   BUTTONS & TABS
-   -------------------------------------------------------------------------- */
+.downwind-alert {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+  animation: pulse-border 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-border {
+  0%, 100% { border-color: #fca5a5; }
+  50%       { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); }
+}
+
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -277,69 +290,6 @@ body {
   background: #3730a3;
 }
 
-.map-layer-btn {
-  padding: 0.25rem 0.625rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  border-radius: 0.375rem;
-  border: 1px solid #c7d4a8;
-  background: #ffffff;
-  color: #4b5563;
-  cursor: pointer;
-  transition: all var(--transition-base);
-}
-
-.map-layer-btn.active {
-  background: var(--color-army-700);
-  color: var(--color-white);
-  border-color: var(--color-army-700);
-}
-
-.map-layer-btn:hover:not(.active) {
-  background: #e3e9d3;
-}
-
-/* Interactive Legend Chips */
-.legend-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.25rem 0.6rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  border-radius: 9999px;
-  border: 1px solid #c7d4a8;
-  background: #ffffff;
-  color: #374151;
-  cursor: pointer;
-  transition: all var(--transition-base);
-  opacity: 0.55;
-}
-
-.legend-chip.active {
-  opacity: 1;
-  border-color: var(--color-army-600);
-  background: #ffffff;
-  box-shadow: 0 1px 2px rgba(30, 41, 16, 0.08);
-}
-
-.legend-dot {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 9999px;
-  display: inline-block;
-}
-
-.legend-count {
-  background: #f3f5ee;
-  color: var(--color-army-800);
-  font-weight: 800;
-  font-size: 0.65rem;
-  padding: 0.05rem 0.4rem;
-  border-radius: 9999px;
-}
-
-/* Panel Tabs & Filters */
 .panel-tab {
   display: inline-flex;
   align-items: center;
@@ -390,7 +340,7 @@ body {
   padding: 0.45rem 0.625rem;
   font-size: 0.8rem;
   color: #1f2328;
-  background: #fff;
+  background: #ffffff;
   border: 1px solid #d1d5db;
   border-radius: 0.5rem;
   outline: none;
@@ -448,12 +398,9 @@ body {
 .facility-tab.active {
   background: var(--color-white);
   color: var(--color-army-800);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-/* --------------------------------------------------------------------------
-   REPORT & FACILITY LIST ITEMS + CRYPTO BOXES
-   -------------------------------------------------------------------------- */
 .report-item {
   display: flex;
   align-items: flex-start;
@@ -554,11 +501,10 @@ body {
   color: #1f2328;
 }
 
-.action-btn.btn-edit:hover   { background: #eff6ff; color: #2563eb; border-color: #bfdbfe; }
-.action-btn.btn-resolve:hover{ background: #f0fdf4; color: #16a34a; border-color: #bbf7d0; }
-.action-btn.btn-delete:hover { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+.action-btn.btn-edit:hover    { background: #eff6ff; color: #2563eb; border-color: #bfdbfe; }
+.action-btn.btn-resolve:hover { background: #f0fdf4; color: #16a34a; border-color: #bbf7d0; }
+.action-btn.btn-delete:hover  { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
 
-/* 5-Category Type Badges */
 .report-type-badge {
   display: inline-flex;
   align-items: center;
@@ -586,14 +532,30 @@ body {
   text-transform: uppercase;
 }
 
-.badge-low      { background: #fef9c3; color: #78350f;  border: 1px solid #fde68a; }
-.badge-medium   { background: #ffedd5; color: #9a3412;  border: 1px solid #fed7aa; }
-.badge-high     { background: #fee2e2; color: #991b1b;  border: 1px solid #fca5a5; }
-.badge-critical { background: #ede9fe; color: #5b21b6;  border: 1px solid #c4b5fd; font-weight: 800; }
-.badge-resolved { background: #f0fdf4; color: #166534;  border: 1px solid #bbf7d0; }
+.badge-low       { background: #fef9c3; color: #78350f; border: 1px solid #fde68a; }
+.badge-medium    { background: #ffedd5; color: #9a3412; border: 1px solid #fed7aa; }
+.badge-high      { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.badge-critical  { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; font-weight: 800; }
+.badge-resolved  { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
 .badge-encrypted { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
 
-/* Facility / Nearest Target Items */
+.source-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.source-badge-firms   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.source-badge-sipongi { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+.source-badge-osm     { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+.source-badge-field   { background: #f3f5ee; color: #2e3d18; border: 1px solid #c7d4a8; }
+
 .facility-item {
   display: flex;
   align-items: center;
@@ -655,24 +617,16 @@ body {
   background: #b91c1c;
 }
 
-/* --------------------------------------------------------------------------
-   STAT CARDS, TOAST & MODAL
-   -------------------------------------------------------------------------- */
-.stat-card {
+.route-step-item {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.2rem;
-  padding: 0.875rem 0.5rem;
-  border-radius: 0.625rem;
-  border: 1px solid;
-  text-align: center;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 0.45rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
 }
-
-.stat-card-icon  { font-size: 1.35rem; line-height: 1; }
-.stat-card-value { font-size: 1.45rem; font-weight: 800; line-height: 1; }
-.stat-card-label { font-size: 0.64rem; font-weight: 700; color: #4b5563; text-transform: uppercase; letter-spacing: 0.04em; }
 
 .toast {
   pointer-events: all;
@@ -682,8 +636,8 @@ body {
   border-radius: 0.625rem;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #fff;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -724,299 +678,19 @@ body {
   border-radius: 0.875rem;
   padding: 1.25rem;
   width: 100%;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.28);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
 }
 
 .modal-box:not(.max-w-md):not(.max-w-xl) {
   max-width: 400px;
 }
 
-/* --------------------------------------------------------------------------
-   CUSTOM LEAFLET MARKERS (5 CATEGORIES + SEARCH + USER)
-   -------------------------------------------------------------------------- */
-.custom-marker {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 2.5px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 2px 10px rgba(0,0,0,0.45), 0 0 0 1px rgba(0,0,0,0.12);
-  font-size: 1rem;
-  line-height: 1;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-  cursor: pointer;
-}
-
-.custom-marker:hover {
-  transform: scale(1.18);
-}
-
-.marker-danger {
-  background: linear-gradient(135deg, #9333ea, #dc2626);
-  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.42), 0 2px 14px rgba(0,0,0,0.45);
-  animation: pulse-critical 1.8s ease-in-out infinite;
-}
-
-.marker-warning {
-  background: #ea580c;
-  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.35), 0 2px 10px rgba(0,0,0,0.4);
-}
-
-.marker-hotspot      { background: #f97316; }
-.marker-hotspot-high { background: #dc2626; }
-.marker-water        { background: #0ea5e9; }
-.marker-post         { background: #f59e0b; }
-
-.marker-user {
-  background: var(--color-army-600);
-  border: 3px solid #fff;
-  box-shadow: 0 0 0 4px rgba(74,98,38,0.38), 0 2px 10px rgba(0,0,0,0.45);
-}
-
-.marker-search {
-  background: #10b981;
-  border: 3px solid #fff;
-  box-shadow: 0 0 0 4px rgba(16,185,129,0.35), 0 2px 12px rgba(0,0,0,0.45);
-}
-
-.marker-resolved {
-  background: #22c55e;
-  opacity: 0.72;
-}
-
-@keyframes pulse-critical {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(220,38,38,0.42), 0 2px 14px rgba(0,0,0,0.45); }
-  50%       { box-shadow: 0 0 0 8px rgba(220,38,38,0.18), 0 2px 18px rgba(220,38,38,0.35); }
-}
-
-/* Leaflet Popup Custom Style */
-.leaflet-popup-content-wrapper {
-  border-radius: 0.75rem !important;
-  box-shadow: 0 6px 24px rgba(0,0,0,0.18) !important;
-  font-size: 0.8rem !important;
-  padding: 0 !important;
-  overflow: hidden;
-  min-width: 260px !important;
-}
-
-.leaflet-popup-content {
-  margin: 0 !important;
-  line-height: 1.5 !important;
-}
-
-.popup-inner { min-width: 260px; }
-
-.popup-header-strip {
-  height: 5px;
-  width: 100%;
-}
-
-.popup-strip-danger   { background: linear-gradient(90deg, #9333ea, #dc2626); }
-.popup-strip-warning  { background: linear-gradient(90deg, #ea580c, #f97316); }
-.popup-strip-hotspot  { background: linear-gradient(90deg, #ef4444, #f97316); }
-.popup-strip-water    { background: linear-gradient(90deg, #0ea5e9, #38bdf8); }
-.popup-strip-post     { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
-.popup-strip-resolved { background: linear-gradient(90deg, #22c55e, #4ade80); }
-
-.popup-title {
-  font-weight: 700;
-  color: #1f2328;
-  margin-bottom: 0.375rem;
-  font-size: 0.875rem;
-  line-height: 1.3;
-}
-
-.popup-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin-bottom: 0.4rem;
-}
-
-.popup-type-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
-  padding: 0.15rem 0.5rem;
-  border-radius: 9999px;
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-
-.popup-type-danger  { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
-.popup-type-warning { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
-.popup-type-hotspot { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
-.popup-type-water   { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
-.popup-type-post    { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
-
-.popup-desc {
-  font-size: 0.72rem;
-  color: #4b5563;
-  line-height: 1.45;
-  margin-bottom: 0.5rem;
-}
-
-.popup-footer {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding-top: 0.4rem;
-  border-top: 1px solid #f3f4f6;
-}
-
-.popup-coords {
-  font-size: 0.67rem;
-  font-family: monospace;
-  color: #374151;
-  background: #f3f4f6;
-  padding: 0.2rem 0.375rem;
-  border-radius: 0.25rem;
-}
-
-.popup-time {
-  font-size: 0.67rem;
-  color: #6b7280;
-}
-
-/* --------------------------------------------------------------------------
-   OSRM ROUTE INFO PANEL & TURN-BY-TURN STEPS
-   -------------------------------------------------------------------------- */
-.route-info-panel {
-  background: rgba(30, 41, 16, 0.94);
-  color: #ffffff;
-  border-radius: 0.625rem;
-  padding: 0.375rem 0.75rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.35);
-  border: 1.5px solid rgba(255,255,255,0.25);
-  white-space: nowrap;
-  display: inline-flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  min-width: 135px;
-}
-
-.route-info-dist {
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: #a3e635;
-}
-
-.route-info-time {
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: #fde68a;
-}
-
-.route-info-fallback {
-  background: rgba(154, 52, 18, 0.92);
-  border-color: rgba(251, 146, 60, 0.5);
-}
-
-.route-step-item {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.4rem 0.55rem;
-  border-radius: 0.45rem;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-}
-
-/* Scrollbar & Responsive */
-::-webkit-scrollbar        { width: 5px; }
-::-webkit-scrollbar-track  { background: #f1f1f1; border-radius: 4px; }
-::-webkit-scrollbar-thumb  { background: #c5ceaa; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--color-army-600); }
+::-webkit-scrollbar              { width: 5px; }
+::-webkit-scrollbar-track        { background: #f1f1f1; border-radius: 4px; }
+::-webkit-scrollbar-thumb        { background: #c5ceaa; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover  { background: var(--color-army-600); }
 
 @media (max-width: 640px) {
-  #map { height: 340px !important; }
-  .panel-tab { padding: 0.5rem 0.625rem; font-size: 0.72rem; }
+  .panel-tab       { padding: 0.5rem 0.625rem; font-size: 0.72rem; }
   .stat-card-value { font-size: 1.2rem; }
-}
-
-/* ==========================================================================
-   FASE 3 — DATA SOURCE BADGES (NASA FIRMS, SiPongi+, Overpass OSM)
-   ========================================================================== */
-.source-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.12rem 0.5rem;
-  border-radius: 9999px;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-
-.source-badge-firms {
-  background: #fee2e2;
-  color: #991b1b;
-  border: 1px solid #fca5a5;
-}
-
-.source-badge-sipongi {
-  background: #ffedd5;
-  color: #9a3412;
-  border: 1px solid #fdba74;
-}
-
-.source-badge-osm {
-  background: #e0f2fe;
-  color: #075985;
-  border: 1px solid #7dd3fc;
-}
-
-.source-badge-field {
-  background: #f3f5ee;
-  color: #2e3d18;
-  border: 1px solid #c7d4a8;
-}
-
-/* ==========================================================================
-   FASE 4 — GEOINT CONTROLS & TACTICAL ANALYSIS UI
-   ========================================================================== */
-.geoint-toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.25rem 0.6rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  border-radius: 0.45rem;
-  border: 1px solid #c7d4a8;
-  background: #ffffff;
-  color: #4b5563;
-  cursor: pointer;
-  transition: all var(--transition-base);
-}
-
-.geoint-toggle-btn.active {
-  background: #1e2910;
-  color: #bef264;
-  border-color: #1e2910;
-}
-
-.downwind-safe {
-  background: #dcfce7;
-  color: #166534;
-  border: 1px solid #86efac;
-}
-
-.downwind-alert {
-  background: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #fca5a5;
-  animation: pulse-border 1.5s ease-in-out infinite;
-}
-
-.tactical-metric-box {
-  padding: 0.6rem 0.75rem;
-  border-radius: 0.5rem;
-  border: 1px solid;
 }

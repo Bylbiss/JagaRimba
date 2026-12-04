@@ -16,7 +16,8 @@
   <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/map.css" />
 
   <script>
     tailwind.config = {
@@ -759,11 +760,31 @@
     </div>
   </footer>
 
-  <!-- Modular Scripts (Urutan Penting: Crypto & Storage terlebih dahulu) -->
-  <script src="cryptoModule.js"></script>
-  <script src="storageVault.js"></script>
-  <script src="dataFetcher.js"></script>
-  <script src="geointModule.js"></script>
-  <script src="script.js"></script>
+  <!-- Modular Scripts -->
+  <script src="js/config/constants.js"></script>
+  <script src="js/config/seedData.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/spatial.js"></script>
+
+  <script src="js/services/cryptoService.js"></script>
+  <script src="js/services/vaultStorage.js"></script>
+  <script src="js/services/reportStorage.js"></script>
+  <script src="js/services/routingService.js"></script>
+  <script src="js/services/satelliteService.js"></script>
+  <script src="js/services/emergencyPoiService.js"></script>
+
+  <script src="js/map/markerRenderer.js"></script>
+  <script src="js/map/geointLayer.js"></script>
+  <script src="js/map/gpsTracker.js"></script>
+  <script src="js/map/mapManager.js"></script>
+
+  <script src="js/ui/alertPanel.js"></script>
+  <script src="js/ui/modalManager.js"></script>
+  <script src="js/ui/reportForm.js"></script>
+  <script src="js/ui/reportList.js"></script>
+  <script src="js/ui/statsPanel.js"></script>
+
+  <script src="js/app.js"></script>
 </body>
 </html>
