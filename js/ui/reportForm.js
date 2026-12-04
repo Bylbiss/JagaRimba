@@ -19,7 +19,7 @@ function handleMediaFileSelection(e) {
 
   state.selectedMediaFile = file;
   previewName.textContent = `📎 ${file.name}`;
-  previewMeta.textContent = `${file.type || 'application/octet-stream'} • ${formatFileSize(file.size)} → akan dienkripsi menjadi ${file.name}.enc`;
+  previewMeta.textContent = `${file.type || 'Berkas multimedia'} • ${formatFileSize(file.size)} • Siap dilampirkan`;
   previewBox.classList.remove('hidden');
 }
 
@@ -78,7 +78,7 @@ function resetForm() {
   document.getElementById('report-form').reset();
   clearSelectedMedia();
   document.getElementById('edit-report-id').value         = '';
-  document.getElementById('btn-submit-label').textContent = 'Enkripsi & Kirim Laporan';
+  document.getElementById('btn-submit-label').textContent = 'Kirim Laporan';
   document.getElementById('form-timestamp').textContent   = '—';
   state.editingReportId = null;
   document.querySelectorAll('.form-input.error').forEach(el => el.classList.remove('error'));
@@ -117,7 +117,7 @@ async function onFormSubmit(e) {
   const prevLabel   = submitLabel.textContent;
 
   submitBtn.disabled      = true;
-  submitLabel.textContent = 'Mengenkripsi Data...';
+  submitLabel.textContent = isOfficerMode() ? 'Mengenkripsi Data...' : 'Mengirim Laporan...';
 
   try {
     const reportData = { title, type, severity, lat, lng };

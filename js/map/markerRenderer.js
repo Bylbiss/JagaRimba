@@ -26,12 +26,18 @@ function buildPopupHTML(report, cat) {
 
   let descBlock = '';
   if (hasCrypto) {
-    descBlock = `
-      <div class="p-2 mb-2 rounded bg-indigo-50 border border-indigo-200 text-[11px] text-indigo-900">
-        🔐 <strong>Catatan Terenkripsi (AES-256-GCM)</strong>
-        ${report.mediaMeta ? `<br/>📎 Lampiran: <code>${escapeHTML(report.mediaMeta.encFileName)}</code>` : ''}
-      </div>
-    `;
+    descBlock = officer
+      ? `
+        <div class="p-2 mb-2 rounded bg-indigo-50 border border-indigo-200 text-[11px] text-indigo-900">
+          🔐 <strong>Catatan Terenkripsi (AES-256-GCM)</strong>
+          ${report.mediaMeta ? `<br/>📎 Lampiran: <code>${escapeHTML(report.mediaMeta.encFileName)}</code>` : ''}
+        </div>
+      `
+      : `
+        <div class="p-2 mb-2 rounded bg-gray-50 border border-gray-200 text-[11px] text-gray-600">
+          🔒 Detail laporan &amp; lampiran bukti terlindungi (hanya dapat diakses petugas).
+        </div>
+      `;
   } else if (report.desc) {
     descBlock = `<p class="popup-desc">${escapeHTML(report.desc)}</p>`;
   }
@@ -56,9 +62,9 @@ function buildPopupHTML(report, cat) {
               🎯 Analisis Taktis
             </button>
           ` : ''}
-          ${hasCrypto ? `
+          ${hasCrypto && officer ? `
             <button type="button" class="btn-crypto" data-decrypt-id="${report.id}">
-              ${officer ? '🔓 Dekripsi Bukti' : '🔐 Kunci Bukti'}
+              🔓 Dekripsi Bukti
             </button>
           ` : ''}
         </div>

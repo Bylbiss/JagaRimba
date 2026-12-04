@@ -77,18 +77,11 @@ async function addReport(reportData, rawDesc, mediaFile) {
   saveReports();
   refreshAllDynamicViews();
 
-  const cryptoSummary = [
-    encryptedDesc ? 'catatan AES-256-GCM' : null,
-    mediaMeta ? `berkas ${mediaMeta.encFileName}` : null,
-  ].filter(Boolean).join(' & ');
+  const toastMsg = isOfficerMode()
+    ? `Laporan "${report.title}" tersimpan & terenkripsi (AES-256-GCM + RSA-OAEP).`
+    : `Laporan "${report.title}" berhasil dikirim. Terima kasih atas partisipasi Anda.`;
 
-  showToast(
-    cryptoSummary
-      ? `Laporan "${report.title}" terkirim & terenkripsi (${cryptoSummary}).`
-      : `Laporan "${report.title}" berhasil ditambahkan.`,
-    'success',
-    3800
-  );
+  showToast(toastMsg, 'success', 3800);
 }
 
 async function updateReport(id, updates, rawDesc, mediaFile) {

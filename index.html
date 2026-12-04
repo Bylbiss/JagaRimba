@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,7 +26,7 @@
         extend: {
           colors: {
             army: {
-              50:  '#f3f5ee',
+              50: '#f3f5ee',
               100: '#e3e9d3',
               200: '#c7d4a8',
               300: '#a3b876',
@@ -51,23 +52,27 @@
 
       <!-- Brand -->
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-army-900/70 border border-army-400/40 flex items-center justify-center shrink-0">
+        <div
+          class="w-9 h-9 rounded-lg bg-army-900/70 border border-army-400/40 flex items-center justify-center shrink-0">
           <svg class="w-6 h-6 text-lime-300" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2C9.5 5 8 7.5 8 10a4 4 0 0 0 8 0c0-1-.3-2-.8-2.8C14.5 8.8 14 10 12 10c0-2 .5-4.5 0-8zm-1 12a3 3 0 0 0 3 3 3 3 0 0 0 3-3c0-1.5-.8-2.7-2-3.4.2.7.3 1.4.3 2.1A1.3 1.3 0 0 1 14 22a1.3 1.3 0 0 1-1.3-1.3c0-.4.1-.8.3-1.1A3 3 0 0 0 11 22v-8z"/>
+            <path
+              d="M12 2C9.5 5 8 7.5 8 10a4 4 0 0 0 8 0c0-1-.3-2-.8-2.8C14.5 8.8 14 10 12 10c0-2 .5-4.5 0-8zm-1 12a3 3 0 0 0 3 3 3 3 0 0 0 3-3c0-1.5-.8-2.7-2-3.4.2.7.3 1.4.3 2.1A1.3 1.3 0 0 1 14 22a1.3 1.3 0 0 1-1.3-1.3c0-.4.1-.8.3-1.1A3 3 0 0 0 11 22v-8z" />
           </svg>
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold text-white leading-tight tracking-wide">GeoHotspot Guard</h1>
-          <p class="text-xs text-army-200 leading-none">LBS Karhutla &amp; Kriptografi Laporan (AES-256-GCM + RSA-OAEP)</p>
+          <p class="text-xs text-army-200 leading-none">Sistem Pemantauan &amp; Pelaporan Titik Api Karhutla</p>
         </div>
       </div>
 
       <!-- Status, Role & Auth Controls -->
       <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
         <!-- GPS Status -->
-        <div id="gps-status" class="flex items-center gap-2 bg-army-800 border border-army-600 rounded-full px-3 py-1.5 text-xs text-army-100">
+        <div id="gps-status"
+          class="flex items-center gap-2 bg-army-800 border border-army-600 rounded-full px-3 py-1.5 text-xs text-army-100">
           <span class="relative flex h-2.5 w-2.5">
-            <span id="gps-pulse" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gray-400 opacity-75"></span>
+            <span id="gps-pulse"
+              class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gray-400 opacity-75"></span>
             <span id="gps-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gray-400"></span>
           </span>
           <span id="gps-label">Mendeteksi GPS...</span>
@@ -80,7 +85,7 @@
 
         <!-- Crypto Vault Inspector Button -->
         <button id="btn-crypto-inspector" type="button"
-          class="px-2.5 py-1.5 rounded-lg bg-army-900/75 hover:bg-army-900 border border-army-500/50 text-xs font-semibold text-lime-200 transition-colors"
+          class="hidden px-2.5 py-1.5 rounded-lg bg-army-900/75 hover:bg-army-900 border border-army-500/50 text-xs font-semibold text-lime-200 transition-colors"
           title="Lihat Status Kunci Publik RSA-OAEP & Penyimpanan IndexedDB">
           🔐 Vault
         </button>
@@ -92,12 +97,14 @@
         </button>
 
         <!-- Alert Bell -->
-        <button id="btn-alert-bell" class="relative p-2 rounded-full hover:bg-army-700 transition-colors" title="Fokus ke Titik Bahaya / Api Terdekat" aria-label="Lihat peringatan aktif">
+        <button id="btn-alert-bell" class="relative p-2 rounded-full hover:bg-army-700 transition-colors"
+          title="Fokus ke Titik Bahaya / Api Terdekat" aria-label="Lihat peringatan aktif">
           <svg class="w-5 h-5 text-army-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
           </svg>
-          <span id="alert-badge" class="hidden absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-bold">0</span>
+          <span id="alert-badge"
+            class="hidden absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-bold">0</span>
         </button>
       </div>
     </div>
@@ -108,11 +115,12 @@
     <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2 text-sm font-semibold">
         <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2L1 21h22L12 2zm0 3.5L20.5 19h-17L12 5.5zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/>
+          <path d="M12 2L1 21h22L12 2zm0 3.5L20.5 19h-17L12 5.5zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z" />
         </svg>
         <span id="alert-message">Peringatan: Hotspot terdeteksi dalam radius bahaya!</span>
       </div>
-      <button id="btn-close-alert" class="shrink-0 text-sm underline opacity-80 hover:opacity-100" aria-label="Tutup peringatan">Tutup</button>
+      <button id="btn-close-alert" class="shrink-0 text-sm underline opacity-80 hover:opacity-100"
+        aria-label="Tutup peringatan">Tutup</button>
     </div>
   </div>
 
@@ -128,12 +136,14 @@
           <div class="flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
             <h2 id="gps-card-title" class="font-semibold text-sm">Koordinat GPS Pengguna</h2>
           </div>
-          <span id="gps-mode-tag" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-army-100 text-army-700">Live</span>
+          <span id="gps-mode-tag"
+            class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-army-100 text-army-700">Live</span>
         </div>
         <div class="p-4 space-y-2.5">
           <div class="grid grid-cols-2 gap-2.5">
@@ -160,11 +170,12 @@
             <button id="btn-locate-me" class="btn-primary w-full">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z"/>
+                  d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z" />
               </svg>
               GPS Asli
             </button>
-            <button id="btn-simulate-gps" class="btn-secondary w-full" title="Aktifkan lalu klik titik mana saja di peta untuk menguji radius dan rute">
+            <button id="btn-simulate-gps" class="btn-secondary w-full"
+              title="Aktifkan lalu klik titik mana saja di peta untuk menguji radius dan rute">
               📍 Simulasi Peta
             </button>
           </div>
@@ -176,7 +187,7 @@
         <div class="card-header">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <h2 id="geofence-card-title" class="font-semibold text-sm">Status Zona &amp; Radius</h2>
         </div>
@@ -220,18 +231,20 @@
           <div class="flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
             </svg>
             <h2 id="facility-card-title" class="font-semibold text-sm">Navigasi Titik Terdekat</h2>
           </div>
-          <button id="btn-clear-route" class="hidden text-xs font-semibold text-red-600 hover:text-red-800 transition-colors"
-                  title="Hapus rute dari peta" aria-label="Hapus rute dari peta">
+          <button id="btn-clear-route"
+            class="hidden text-xs font-semibold text-red-600 hover:text-red-800 transition-colors"
+            title="Hapus rute dari peta" aria-label="Hapus rute dari peta">
             ✕ Hapus Rute
           </button>
         </div>
         <div class="p-4 space-y-2.5">
           <!-- Multi-target Filter Tabs -->
-          <div class="flex flex-wrap gap-1 bg-gray-100 rounded-lg p-1" role="tablist" aria-label="Filter navigasi titik terdekat">
+          <div class="flex flex-wrap gap-1 bg-gray-100 rounded-lg p-1" role="tablist"
+            aria-label="Filter navigasi titik terdekat">
             <button class="facility-tab active" data-facility="all" role="tab" aria-selected="true">Semua</button>
             <button class="facility-tab" data-facility="danger" role="tab" aria-selected="false">🚨 Bahaya</button>
             <button class="facility-tab" data-facility="warning" role="tab" aria-selected="false">⚠️ Waspada</button>
@@ -240,7 +253,8 @@
             <button class="facility-tab" data-facility="post" role="tab" aria-selected="false">🚒 Damkar</button>
           </div>
           <ul id="facility-list" class="space-y-2 max-h-64 overflow-y-auto pr-1" aria-label="Daftar titik terdekat">
-            <li class="text-xs text-gray-400 text-center py-4">Aktifkan GPS atau Simulasi Peta untuk menghitung rute</li>
+            <li class="text-xs text-gray-400 text-center py-4">Aktifkan GPS atau Simulasi Peta untuk menghitung rute
+            </li>
           </ul>
         </div>
       </section>
@@ -255,7 +269,7 @@
           <div class="flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
             </svg>
             <h2 id="map-card-title" class="font-semibold text-sm">Peta Interaktif Real-Time</h2>
           </div>
@@ -271,31 +285,26 @@
         <div class="px-3 py-2.5 bg-army-50 border-b border-army-200 relative">
           <div class="flex gap-2">
             <div class="relative flex-1">
-              <input
-                type="text"
-                id="map-search-input"
-                class="form-input pr-8"
-                placeholder="Cari lokasi (cth. Bromo, Siak, Sleman) atau titik damkar/air..."
-                autocomplete="off"
-                aria-label="Cari lokasi atau titik di peta"
-              />
-              <button
-                type="button"
-                id="btn-clear-search"
+              <input type="text" id="map-search-input" class="form-input pr-8"
+                placeholder="Cari lokasi (cth. Bromo, Siak, Sleman) atau titik damkar/air..." autocomplete="off"
+                aria-label="Cari lokasi atau titik di peta" />
+              <button type="button" id="btn-clear-search"
                 class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-gray-400 hover:text-gray-700 font-bold"
-                title="Hapus pencarian"
-              >✕</button>
+                title="Hapus pencarian">✕</button>
             </div>
             <button type="button" id="btn-map-search" class="btn-primary shrink-0">
               🔍 Cari
             </button>
           </div>
           <!-- Search Results Dropdown -->
-          <ul id="map-search-results" class="hidden mt-1.5 bg-white border border-army-200 rounded-lg shadow-lg max-h-56 overflow-y-auto divide-y divide-gray-100 z-30 relative"></ul>
+          <ul id="map-search-results"
+            class="hidden mt-1.5 bg-white border border-army-200 rounded-lg shadow-lg max-h-56 overflow-y-auto divide-y divide-gray-100 z-30 relative">
+          </ul>
         </div>
 
         <!-- Fase 3: Bilah Status & Sinkronisasi Satelit (FIRMS/SiPongi+) & Overpass OSM -->
-        <div class="px-3 py-2 bg-white border-b border-army-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div
+          class="px-3 py-2 bg-white border-b border-army-200 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex flex-wrap items-center gap-1.5">
             <span id="satellite-source-badge" class="source-badge source-badge-sipongi">
               🛰️ Memuat Data Satelit...
@@ -306,13 +315,9 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5">
-            <input
-              type="password"
-              id="input-firms-key"
-              class="form-input py-1 px-2 text-xs w-36 sm:w-44"
+            <input type="password" id="input-firms-key" class="form-input py-1 px-2 text-xs w-36 sm:w-44"
               placeholder="NASA FIRMS MAP_KEY..."
-              title="Opsional: Masukkan MAP_KEY NASA FIRMS untuk data satelit real-time"
-            />
+              title="Opsional: Masukkan MAP_KEY NASA FIRMS untuk data satelit real-time" />
             <button type="button" id="btn-save-firms-key" class="btn-secondary py-1 px-2.5 text-xs">
               🔑 Simpan Key
             </button>
@@ -323,12 +328,15 @@
         </div>
 
         <!-- Fase 4: Bilah Kontrol GEOINT (Heatmap FRP & Sektor Arah Angin) -->
-        <div class="px-3 py-2 bg-army-50/70 border-b border-army-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div
+          class="px-3 py-2 bg-army-50/70 border-b border-army-200 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" id="btn-toggle-heatmap" class="geoint-toggle-btn active" title="Tampilkan/Sembunyikan Heatmap Intensitas FRP">
+            <button type="button" id="btn-toggle-heatmap" class="geoint-toggle-btn active"
+              title="Tampilkan/Sembunyikan Heatmap Intensitas FRP">
               🔥 Heatmap FRP
             </button>
-            <button type="button" id="btn-toggle-wind" class="geoint-toggle-btn active" title="Tampilkan/Sembunyikan Sektor Kerucut Penjalaran Asap/Api">
+            <button type="button" id="btn-toggle-wind" class="geoint-toggle-btn active"
+              title="Tampilkan/Sembunyikan Sektor Kerucut Penjalaran Asap/Api">
               💨 Sektor Angin
             </button>
             <span id="geoint-downwind-badge" class="source-badge downwind-safe">
@@ -348,26 +356,21 @@
               <option value="270">Barat (270°)</option>
               <option value="315">Barat Laut (315°)</option>
             </select>
-            <input
-              type="number"
-              id="input-wind-speed"
-              class="form-input py-1 px-2 text-xs w-16 text-center"
-              value="18"
-              min="0"
-              max="120"
-              title="Kecepatan angin (km/jam)"
-            />
+            <input type="number" id="input-wind-speed" class="form-input py-1 px-2 text-xs w-16 text-center" value="18"
+              min="0" max="120" title="Kecepatan angin (km/jam)" />
             <span class="text-[11px] text-gray-500 font-semibold">km/j</span>
           </div>
         </div>
 
         <!-- Leaflet Map Container -->
-        <div id="map" style="height: 480px;" aria-label="Peta pemantauan hotspot interaktif Karhutla Indonesia" role="application"></div>
+        <div id="map" style="height: 480px;" aria-label="Peta pemantauan hotspot interaktif Karhutla Indonesia"
+          role="application"></div>
 
         <!-- Interactive Legend Bar -->
         <div class="px-3 py-2.5 bg-army-50/90 border-t border-army-200 rounded-b-xl">
           <div class="flex items-center justify-between mb-1.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-army-800">Legenda Interaktif (Klik untuk Filter Layer)</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-army-800">Legenda Interaktif (Klik untuk
+              Filter Layer)</span>
             <span class="text-[11px] text-gray-500">Garis Merah: Radius R &bull; Oranye Putus: 1.5R</span>
           </div>
           <div class="flex flex-wrap gap-1.5" id="map-legend">
@@ -410,7 +413,8 @@
               <p id="route-summary-meta" class="text-xs text-lime-300 font-medium">—</p>
             </div>
           </div>
-          <button type="button" id="btn-close-directions" class="text-xs bg-army-700 hover:bg-army-600 text-white px-2.5 py-1 rounded-md font-semibold">
+          <button type="button" id="btn-close-directions"
+            class="text-xs bg-army-700 hover:bg-army-600 text-white px-2.5 py-1 rounded-md font-semibold">
             ✕ Tutup Rute
           </button>
         </div>
@@ -425,11 +429,14 @@
           <div class="flex items-center gap-2">
             <span>🎯</span>
             <div>
-              <h3 id="geoint-target-title" class="font-bold text-sm text-white leading-tight">Analisis Taktis GEOINT</h3>
-              <p id="geoint-target-subtitle" class="text-xs text-lime-300 font-medium">Proksimitas Sumber Air, Posko &amp; Sektor Angin</p>
+              <h3 id="geoint-target-title" class="font-bold text-sm text-white leading-tight">Analisis Taktis GEOINT
+              </h3>
+              <p id="geoint-target-subtitle" class="text-xs text-lime-300 font-medium">Proksimitas Sumber Air, Posko
+                &amp; Sektor Angin</p>
             </div>
           </div>
-          <button type="button" id="btn-close-geoint" class="text-xs bg-slate-700 hover:bg-slate-600 text-white px-2.5 py-1 rounded-md font-semibold">
+          <button type="button" id="btn-close-geoint"
+            class="text-xs bg-slate-700 hover:bg-slate-600 text-white px-2.5 py-1 rounded-md font-semibold">
             ✕ Tutup
           </button>
         </div>
@@ -446,7 +453,8 @@
               <p id="geoint-post-meta" class="text-[11px] text-amber-900 mt-0.5">—</p>
             </div>
           </div>
-          <div id="geoint-tactical-advice" class="p-2.5 rounded-lg bg-army-50 border border-army-200 text-army-900 font-medium">
+          <div id="geoint-tactical-advice"
+            class="p-2.5 rounded-lg bg-army-50 border border-army-200 text-army-900 font-medium">
             —
           </div>
         </div>
@@ -455,23 +463,27 @@
       <!-- Tabs: Report Form / Hotspot List / Stats -->
       <div class="card">
         <!-- Tab Navigation -->
-        <div class="flex border-b border-gray-200 overflow-x-auto" role="tablist" aria-label="Panel laporan dan daftar titik">
+        <div class="flex border-b border-gray-200 overflow-x-auto" role="tablist"
+          aria-label="Panel laporan dan daftar titik">
           <button id="tab-btn-report" class="panel-tab active" data-panel="report" role="tab" aria-selected="true" aria-controls="panel-report">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
             </svg>
-            Input Laporan Terenkripsi
+            Buat Laporan Lapangan
           </button>
-          <button id="tab-btn-list" class="panel-tab" data-panel="list" role="tab" aria-selected="false" aria-controls="panel-list">
+          <button id="tab-btn-list" class="panel-tab" data-panel="list" role="tab" aria-selected="false"
+            aria-controls="panel-list">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 10h16M4 14h16M4 18h16" />
             </svg>
             Daftar Semua Titik
           </button>
-          <button id="tab-btn-stats" class="panel-tab" data-panel="stats" role="tab" aria-selected="false" aria-controls="panel-stats">
+          <button id="tab-btn-stats" class="panel-tab" data-panel="stats" role="tab" aria-selected="false"
+            aria-controls="panel-stats">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
             </svg>
             Statistik Zona
           </button>
@@ -479,10 +491,10 @@
 
         <!-- PANEL: Report Form -->
         <div id="panel-report" class="panel-content p-4" role="tabpanel" aria-labelledby="tab-btn-report">
-          <div class="mb-3 px-3 py-2 rounded-lg bg-army-50 border border-army-200 flex items-start gap-2 text-xs text-army-900">
-            <span class="text-base leading-none">🔐</span>
+          <div id="report-privacy-notice" class="mb-3 px-3 py-2 rounded-lg bg-army-50 border border-army-200 flex items-start gap-2 text-xs text-army-900">
+            <span class="text-base leading-none">🛡️</span>
             <p>
-              <strong>Perlindungan Kriptografi End-to-End:</strong> Deskripsi lapangan dienkripsi menggunakan <strong>AES-256-GCM</strong> (IV acak 96-bit) dan lampiran Foto/Audio/Video dikunci dengan <strong>Hybrid Envelope (AES-256 + RSA-OAEP Public Key BPBD)</strong> ke IndexedDB beserta <strong>SHA-256 Hash</strong>. Hanya petugas terautentikasi yang dapat mendekripsinya.
+              <strong>Privasi Pelapor Terlindungi:</strong> Detail keterangan lapangan, identitas pelapor, dan lampiran bukti foto/audio/video diamankan secara otomatis dan hanya dapat diakses oleh petugas resmi BPBD / Manggala Agni.
             </p>
           </div>
 
@@ -491,7 +503,8 @@
 
               <!-- Report Title -->
               <div class="sm:col-span-2">
-                <label for="input-title" class="form-label">Judul Laporan / Nama Lokasi <span class="text-red-500">*</span></label>
+                <label for="input-title" class="form-label">Judul Laporan / Nama Lokasi <span
+                    class="text-red-500">*</span></label>
                 <input type="text" id="input-title" class="form-input" placeholder="cth. Kebakaran lahan gambut RT 05"
                   maxlength="80" required aria-required="true" />
               </div>
@@ -521,32 +534,30 @@
               <!-- Lat -->
               <div>
                 <label for="input-lat" class="form-label">Lintang (Lat) <span class="text-red-500">*</span></label>
-                <input type="number" id="input-lat" class="form-input" placeholder="cth. -7.2575" step="any"
-                  required aria-required="true" />
+                <input type="number" id="input-lat" class="form-input" placeholder="cth. -7.2575" step="any" required
+                  aria-required="true" />
               </div>
 
               <!-- Lng -->
               <div>
                 <label for="input-lng" class="form-label">Bujur (Lng) <span class="text-red-500">*</span></label>
-                <input type="number" id="input-lng" class="form-input" placeholder="cth. 112.7521" step="any"
-                  required aria-required="true" />
+                <input type="number" id="input-lng" class="form-input" placeholder="cth. 112.7521" step="any" required
+                  aria-required="true" />
               </div>
 
               <!-- Encrypted Description -->
               <div class="sm:col-span-2">
                 <label for="input-desc" class="form-label">
                   Deskripsi Lapangan &amp; Identitas Pelapor
-                  <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded ml-1">🔒 AES-256-GCM</span>
                 </label>
                 <textarea id="input-desc" class="form-input resize-none" rows="2"
-                  placeholder="Kondisi api, arah angin, akses jalan, atau kontak pelapor (akan dienkripsi sebelum disimpan)..." maxlength="300"></textarea>
+                  placeholder="Kondisi api, arah angin, akses jalan, atau kontak pelapor..." maxlength="300"></textarea>
               </div>
 
               <!-- Encrypted Multimedia Attachment (Photo / Audio / Video) -->
               <div class="sm:col-span-2">
                 <label for="input-media" class="form-label">
                   Lampiran Bukti Multimedia (Foto / Audio / Video)
-                  <span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded ml-1">🛡️ Hybrid RSA-OAEP + IndexedDB (.enc)</span>
                 </label>
                 <input
                   type="file"
@@ -559,12 +570,14 @@
                 </p>
 
                 <!-- Selected Media Preview Pill -->
-                <div id="media-preview-box" class="hidden mt-2 p-2.5 rounded-lg bg-indigo-50/70 border border-indigo-200 flex items-center justify-between gap-2">
+                <div id="media-preview-box"
+                  class="hidden mt-2 p-2.5 rounded-lg bg-indigo-50/70 border border-indigo-200 flex items-center justify-between gap-2">
                   <div class="min-w-0">
                     <p id="media-preview-name" class="text-xs font-bold text-indigo-950 truncate">—</p>
                     <p id="media-preview-meta" class="text-[11px] text-indigo-700">—</p>
                   </div>
-                  <button type="button" id="btn-remove-media" class="text-xs font-bold text-red-600 hover:text-red-800 px-2 py-1">
+                  <button type="button" id="btn-remove-media"
+                    class="text-xs font-bold text-red-600 hover:text-red-800 px-2 py-1">
                     ✕ Batal
                   </button>
                 </div>
@@ -576,15 +589,16 @@
                 <button type="button" id="btn-capture-gps" class="btn-secondary flex-1 sm:flex-none">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                      d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   </svg>
                   Tangkap Koordinat GPS
                 </button>
                 <button type="submit" id="btn-submit-report" class="btn-primary flex-1">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                   </svg>
-                  <span id="btn-submit-label">Enkripsi &amp; Kirim Laporan</span>
+                  <span id="btn-submit-label">Kirim Laporan</span>
                 </button>
               </div>
             </div>
@@ -602,7 +616,7 @@
           <div class="p-4">
             <!-- Role Status Banner inside List -->
             <div id="role-list-notice" class="mb-3 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center justify-between gap-2">
-              <span>🔒 <strong>Mode Masyarakat Umum:</strong> Catatan terenkripsi &amp; lampiran media terkunci. Login sebagai petugas untuk mendekripsi bukti dan memverifikasi laporan.</span>
+              <span>🔒 <strong>Mode Masyarakat Umum:</strong> Detail keterangan &amp; lampiran bukti pelapor bersifat rahasia dan hanya dapat dibuka oleh petugas berwenang.</span>
             </div>
 
             <!-- Dynamic filter chips -->
@@ -615,7 +629,8 @@
               <button class="filter-chip" data-filter="post">🚒 Pemadam Kebakaran</button>
               <button class="filter-chip" data-filter="resolved">✅ Selesai</button>
             </div>
-            <ul id="report-list" class="space-y-2 max-h-80 overflow-y-auto pr-1" aria-label="Daftar titik dan laporan"></ul>
+            <ul id="report-list" class="space-y-2 max-h-80 overflow-y-auto pr-1" aria-label="Daftar titik dan laporan">
+            </ul>
           </div>
         </div>
 
@@ -666,20 +681,24 @@
   </main>
 
   <!-- ===== TOAST NOTIFICATION ===== -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"
+    aria-live="polite" aria-atomic="true"></div>
 
   <!-- ===== OFFICER LOGIN MODAL ===== -->
-  <div id="modal-login" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+  <div id="modal-login" class="modal-overlay hidden" role="dialog" aria-modal="true"
+    aria-labelledby="login-modal-title">
     <div class="modal-box max-w-md">
       <div class="flex items-center justify-between mb-3">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-lg bg-army-100 text-army-800 flex items-center justify-center text-lg font-bold">🛡️</div>
+          <div class="w-9 h-9 rounded-lg bg-army-100 text-army-800 flex items-center justify-center text-lg font-bold">
+            🛡️</div>
           <div>
             <h3 id="login-modal-title" class="font-bold text-gray-900 text-base">Autentikasi Petugas / Admin</h3>
-            <p class="text-xs text-gray-500">Membuka Private Key RSA-OAEP BPBD via PBKDF2</p>
+            <p class="text-xs text-gray-500">Masuk ke mode verifikasi &amp; penanganan lapangan BPBD</p>
           </div>
         </div>
-        <button type="button" id="btn-close-login" class="text-gray-400 hover:text-gray-700 font-bold text-sm">✕</button>
+        <button type="button" id="btn-close-login"
+          class="text-gray-400 hover:text-gray-700 font-bold text-sm">✕</button>
       </div>
 
       <form id="login-form" class="space-y-3">
@@ -692,16 +711,20 @@
           <input type="password" id="login-password" class="form-input" placeholder="Masukkan kata sandi..." required />
         </div>
 
-        <p id="login-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-md p-2"></p>
+        <p id="login-error"
+          class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-md p-2"></p>
 
         <!-- Quick Demo Autofill Buttons -->
         <div class="p-2.5 rounded-lg bg-gray-50 border border-gray-200">
-          <p class="text-[11px] font-semibold text-gray-600 mb-1.5">Akun Uji Coba Purwarupa (Klik untuk isi otomatis):</p>
+          <p class="text-[11px] font-semibold text-gray-600 mb-1.5">Akun Uji Coba Purwarupa (Klik untuk isi otomatis):
+          </p>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" id="btn-fill-admin" class="text-[11px] font-semibold px-2.5 py-1 rounded bg-army-100 text-army-800 hover:bg-army-200">
+            <button type="button" id="btn-fill-admin"
+              class="text-[11px] font-semibold px-2.5 py-1 rounded bg-army-100 text-army-800 hover:bg-army-200">
               Admin BPBD (admin_bpbd)
             </button>
-            <button type="button" id="btn-fill-petugas" class="text-[11px] font-semibold px-2.5 py-1 rounded bg-amber-100 text-amber-800 hover:bg-amber-200">
+            <button type="button" id="btn-fill-petugas"
+              class="text-[11px] font-semibold px-2.5 py-1 rounded bg-amber-100 text-amber-800 hover:bg-amber-200">
               Manggala Agni (petugas_agni)
             </button>
           </div>
@@ -717,14 +740,17 @@
   </div>
 
   <!-- ===== EVIDENCE DECRYPTION & CRYPTO INSPECTOR MODAL ===== -->
-  <div id="modal-evidence" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="evidence-modal-title">
+  <div id="modal-evidence" class="modal-overlay hidden" role="dialog" aria-modal="true"
+    aria-labelledby="evidence-modal-title">
     <div class="modal-box max-w-xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2 pb-3 border-b border-gray-200">
         <div>
-          <h3 id="evidence-modal-title" class="font-bold text-gray-900 text-base">Dekripsi Bukti &amp; Inspektur Kriptografi</h3>
+          <h3 id="evidence-modal-title" class="font-bold text-gray-900 text-base">Dekripsi Bukti &amp; Inspektur
+            Kriptografi</h3>
           <p id="evidence-modal-subtitle" class="text-xs text-gray-500 mt-0.5">—</p>
         </div>
-        <button type="button" id="btn-close-evidence" class="text-gray-400 hover:text-gray-700 font-bold text-sm px-1">✕</button>
+        <button type="button" id="btn-close-evidence"
+          class="text-gray-400 hover:text-gray-700 font-bold text-sm px-1">✕</button>
       </div>
       <div id="evidence-body" class="pt-3 space-y-3 text-xs"></div>
     </div>
@@ -737,7 +763,7 @@
         <div class="flex-shrink-0 w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
           <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
           </svg>
         </div>
         <div>
@@ -745,7 +771,8 @@
           <p class="text-sm text-gray-500">Tindakan ini juga akan menghapus berkas .enc dari IndexedDB.</p>
         </div>
       </div>
-      <p class="text-sm text-gray-600 mb-4">Apakah Anda yakin ingin menghapus laporan <strong id="modal-report-name" class="text-gray-800"></strong>?</p>
+      <p class="text-sm text-gray-600 mb-4">Apakah Anda yakin ingin menghapus laporan <strong id="modal-report-name"
+          class="text-gray-800"></strong>?</p>
       <div class="flex gap-2 justify-end">
         <button id="modal-cancel" class="btn-secondary">Batal</button>
         <button id="modal-confirm-delete" class="btn-danger">Hapus</button>
@@ -754,9 +781,10 @@
   </div>
 
   <!-- ===== FOOTER ===== -->
-  <footer class="mt-8 py-4 border-t border-gray-200">
-    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-gray-400">
-      GeoHotspot Guard &copy; 2026 — Sistem Pemantauan Karhutla &amp; Keamanan Kriptografi (AES-256-GCM + RSA-OAEP + SHA-256)
+  <footer class="mt-8 py-4 border-t border-gray-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+      <span class="font-bold text-army-800">GeoHotspot Guard</span>
+      <span>Sistem Pemantauan &amp; Pelaporan Titik Api Karhutla Nasional</span>
     </div>
   </footer>
 
@@ -787,4 +815,5 @@
 
   <script src="js/app.js"></script>
 </body>
+
 </html>

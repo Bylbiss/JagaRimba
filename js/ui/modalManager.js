@@ -6,6 +6,7 @@ function syncRoleUI() {
 
   const roleBadge  = document.getElementById('role-badge');
   const authBtn    = document.getElementById('btn-auth-toggle');
+  const vaultBtn   = document.getElementById('btn-crypto-inspector');
   const listNotice = document.getElementById('role-list-notice');
 
   if (officer && officerInfo) {
@@ -14,6 +15,8 @@ function syncRoleUI() {
 
     authBtn.textContent = '🚪 Logout Petugas';
     authBtn.className   = 'px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow transition-colors';
+
+    if (vaultBtn) vaultBtn.classList.remove('hidden');
 
     if (listNotice) {
       listNotice.className = 'mb-3 px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 flex items-center justify-between gap-2';
@@ -26,9 +29,11 @@ function syncRoleUI() {
     authBtn.textContent = '🛡️ Login Petugas';
     authBtn.className   = 'px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-gray-950 text-xs font-bold shadow transition-colors';
 
+    if (vaultBtn) vaultBtn.classList.add('hidden');
+
     if (listNotice) {
       listNotice.className = 'mb-3 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center justify-between gap-2';
-      listNotice.innerHTML = `<span>🔒 <strong>Mode Masyarakat Umum:</strong> Catatan terenkripsi &amp; lampiran media terkunci. Login sebagai petugas untuk mendekripsi bukti dan memverifikasi laporan.</span>`;
+      listNotice.innerHTML = `<span>🔒 <strong>Mode Masyarakat Umum:</strong> Detail keterangan &amp; lampiran bukti pelapor bersifat rahasia dan hanya dapat dibuka oleh petugas berwenang.</span>`;
     }
   }
 
