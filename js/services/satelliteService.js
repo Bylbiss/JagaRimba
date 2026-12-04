@@ -101,13 +101,22 @@ function buildAcqTimestamp(dateStr, timeRaw) {
 }
 
 // 3. Fetch & Sinkronisasi Hotspot Satelit (NASA FIRMS -> Fallback SiPongi+)
+let _satelliteAbortCtrl = null;
 async function fetchHotspots() {
+  if (_satelliteAbortCtrl) {
+    _satelliteAbortCtrl.abort();
+  }
+  _satelliteAbortCtrl = new AbortController();
+  const signal = AbortSignal.any
+    ? AbortSignal.any([_satelliteAbortCtrl.signal, AbortSignal.timeout(10000)])
+    : _satelliteAbortCtrl.signal;
+
   const apiKey = getFirmsApiKey();
 
   if (apiKey) {
     const url = `https://firms.modaps.eosdis.nasa.gov/api/area/csv/${encodeURIComponent(apiKey)}/VIIRS_SNPP_NRT/${INDONESIA_BBOX}/1`;
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
+      const res = await fetch(url, { signal });
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}`);
       }

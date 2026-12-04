@@ -79,7 +79,7 @@ async function drawRouteLine(target) {
     mapRefs.map.fitBounds(routePolyline.getBounds(), { padding: [50, 50] });
 
     if (mapRefs.markerMap[target.id]) {
-      mapRefs.markerMap[target.id].marker.openPopup();
+      mapRefs.markerMap[target.id].openPopup();
     }
 
     const steps = extractOSRMSteps(route);

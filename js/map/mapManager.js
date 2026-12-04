@@ -106,7 +106,7 @@ function focusReportOnMap(reportId) {
   }
 
   mapRefs.map.setView([report.lat, report.lng], 13, { animate: true });
-  mapRefs.markerMap[reportId]?.marker.openPopup();
+  mapRefs.markerMap[reportId]?.openPopup();
 }
 
 async function handleMapSearch() {

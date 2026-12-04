@@ -1,12 +1,21 @@
 'use strict';
 
 function runGeofenceCheck() {
-  if (!state.userLocation) return;
+  const dangerCountEl  = document.getElementById('zone-danger-count');
+  const warningCountEl = document.getElementById('zone-warning-count');
+
+  if (!state.userLocation) {
+    if (dangerCountEl) dangerCountEl.textContent = '0';
+    if (warningCountEl) warningCountEl.textContent = '0';
+    return;
+  }
 
   const { lat, lng }   = state.userLocation;
   const activeHotspots = state.reports.filter(r => r.type === 'hotspot' && !r.resolved);
 
   if (activeHotspots.length === 0) {
+    if (dangerCountEl) dangerCountEl.textContent = '0';
+    if (warningCountEl) warningCountEl.textContent = '0';
     setGeofenceStatus('safe', null, null);
     return;
   }
@@ -18,17 +27,21 @@ function runGeofenceCheck() {
     }))
     .sort((a, b) => a.distance - b.distance);
 
+  const radius      = state.geofenceRadius;
+  const dangerCount = distances.filter(d => d.distance < radius).length;
+  const warnCount   = distances.filter(d => d.distance >= radius && d.distance < radius * 1.5).length;
+
+  if (dangerCountEl) dangerCountEl.textContent = String(dangerCount);
+  if (warningCountEl) warningCountEl.textContent = String(warnCount);
+
   const nearest = distances[0];
-  const radius  = state.geofenceRadius;
   const dist    = nearest.distance;
 
   if (dist < radius) {
-    const dangerCount = distances.filter(d => d.distance < radius).length;
     setGeofenceStatus('danger', nearest.report, dist);
     showAlertBanner(`🚨 TITIK BAHAYA! ${nearest.report.title} berjarak ${dist.toFixed(2)} km (dalam radius ${radius} km)!`, 'danger');
     updateAlertBadge(dangerCount);
   } else if (dist < radius * 1.5) {
-    const warnCount = distances.filter(d => d.distance < radius * 1.5).length;
     setGeofenceStatus('warning', nearest.report, dist);
     showAlertBanner(`⚠️ TITIK WASPADA: ${nearest.report.title} berjarak ${dist.toFixed(2)} km dari lokasi Anda.`, 'warning');
     updateAlertBadge(warnCount);

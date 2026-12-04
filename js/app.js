@@ -279,20 +279,15 @@ async function init() {
     const popupRouteBtn = e.target.closest('[data-route-id]');
     if (popupRouteBtn) {
       mapRefs.map?.closePopup();
-      startNavigationToTarget(popupRouteBtn.dataset.routeId);
-      return;
-    }
-
-    const routeBtn = e.target.closest('[data-facility-route-id]');
-    if (routeBtn) {
-      startNavigationToTarget(routeBtn.dataset.facilityRouteId);
+      const target = state.reports.find(r => r.id === popupRouteBtn.dataset.routeId);
+      if (target) drawRouteLine(target);
       return;
     }
 
     const tacticalBtn = e.target.closest('[data-tactical-id]');
     if (tacticalBtn) {
       mapRefs.map?.closePopup();
-      focusOnHotspotTactical(tacticalBtn.dataset.tacticalId);
+      runTacticalHotspotAnalysis(tacticalBtn.dataset.tacticalId, true);
       return;
     }
 

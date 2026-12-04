@@ -307,27 +307,38 @@ const GHG_Crypto = (() => {
       throw new Error('Akses ditolak: Login petugas diperlukan untuk mendekripsi catatan.');
     }
 
-    const ivBuf         = new Uint8Array(base64ToArrayBuffer(envelope.iv));
-    const cipherBuf     = base64ToArrayBuffer(envelope.ciphertext);
-    const wrappedKeyBuf = base64ToArrayBuffer(envelope.wrappedKey);
+    // 1. Validasi & konversi format Base64 serta panjang IV (96-bit / 12 byte)
+    let ivBuf, cipherBuf, wrappedKeyBuf;
+    try {
+      ivBuf         = new Uint8Array(base64ToArrayBuffer(envelope.iv));
+      cipherBuf     = base64ToArrayBuffer(envelope.ciphertext);
+      wrappedKeyBuf = base64ToArrayBuffer(envelope.wrappedKey);
+      if (ivBuf.byteLength !== 12) throw new Error('Panjang IV bukan 96-bit.');
+    } catch {
+      throw new Error('Struktur amplop Base64/IV korup dan tidak dapat diproses.');
+    }
 
-    // 1. Buka kunci sesi AES-256 menggunakan Private Key RSA-OAEP
-    const sessionAesKey = await window.crypto.subtle.unwrapKey(
-      'raw',
-      wrappedKeyBuf,
-      _unlockedPrivateKey,
-      { name: 'RSA-OAEP' },
-      { name: 'AES-GCM', length: 256 },
-      false,
-      ['decrypt']
-    );
+    // 2. Buka kunci sesi AES-256 (RSA-OAEP) & dekripsi ciphertext (AES-256-GCM)
+    let plainBuffer;
+    try {
+      const sessionAesKey = await window.crypto.subtle.unwrapKey(
+        'raw',
+        wrappedKeyBuf,
+        _unlockedPrivateKey,
+        { name: 'RSA-OAEP' },
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
 
-    // 2. Dekripsi ciphertext AES-256-GCM
-    const plainBuffer = await window.crypto.subtle.decrypt(
-      { name: 'AES-GCM', iv: ivBuf },
-      sessionAesKey,
-      cipherBuf
-    );
+      plainBuffer = await window.crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: ivBuf },
+        sessionAesKey,
+        cipherBuf
+      );
+    } catch {
+      throw new Error('Autentikasi AES-256-GCM gagal: Ciphertext terindikasi dimanipulasi atau kunci tidak cocok.');
+    }
 
     // 3. Verifikasi integritas SHA-256
     const sha256Verified = await computeSHA256(plainBuffer);
@@ -341,9 +352,8 @@ const GHG_Crypto = (() => {
     };
   }
 
-  /* ---------------------------------------------------------------------------
-     Hybrid Envelope Encryption Multimedia (Foto, Audio, Video -> .enc)
-     --------------------------------------------------------------------------- */
+
+  // Hybrid Envelope Encryption Multimedia (Foto, Audio, Video -> .enc)
   async function encryptMediaEnvelope(file) {
     ensureSecureCrypto();
     if (!_bpbdPublicKey) await initVault();
