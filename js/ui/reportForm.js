@@ -40,6 +40,13 @@ async function openEditForm(reportId) {
   const report = state.reports.find(r => r.id === reportId);
   if (!report) return;
 
+  const workspaceHeader = document.querySelector('[data-accordion-toggle="body-workspace"]');
+  const workspaceBody   = document.getElementById('body-workspace');
+  if (workspaceHeader && workspaceBody) {
+    workspaceHeader.setAttribute('aria-expanded', 'true');
+    workspaceBody.classList.remove('hidden');
+  }
+
   switchPanel('report');
   clearSelectedMedia();
 

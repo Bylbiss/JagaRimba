@@ -12,6 +12,7 @@ function refreshAllDynamicViews() {
 async function init() {
     state.reports = loadReports();
     initMap();
+    initCardAccordions();
 
     // Inisialisasi Brankas Kunci RSA-OAEP & Sesi Petugas
     try {
@@ -298,6 +299,25 @@ async function init() {
       return;
     }
   });
+}
+
+function initCardAccordions() {
+    document.querySelectorAll('[data-accordion-toggle]').forEach(header => {
+        header.addEventListener('click', (e) => {
+            // Jangan lipat/buka panel jika pengguna mengklik tombol aksi di dalam header (misal "✕ Hapus Rute")
+            if (e.target.closest('#btn-clear-route')) return;
+
+            const targetId = header.getAttribute('data-accordion-toggle');
+            const bodyEl   = document.getElementById(targetId);
+            if (!bodyEl) return;
+
+            const isExpanded = header.getAttribute('aria-expanded') === 'true';
+            const nextState  = !isExpanded;
+
+            header.setAttribute('aria-expanded', String(nextState));
+            bodyEl.classList.toggle('hidden', !nextState);
+        });
+    });
 }
 
 if (document.readyState === 'loading') {
